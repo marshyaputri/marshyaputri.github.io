@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Perusahaan | Beauty.co</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variabel Warna Cream Ivory & Earth Tones */
+        :root {
+            --primary-cream: #f9f5f0;  /* Ivory Light */
+            --dark-ivory: #e3d5ca;     /* Muted Sand */
+            --accent-gold: #c6ac8f;     /* Soft Gold/Bronze */
+            --deep-brown: #5e503f;     /* Earthy Brown untuk teks */
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            line-height: 1.6; 
+            color: var(--deep-brown); 
+            background-color: var(--primary-cream);
+            scroll-behavior: smooth; 
+        }
+        
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        /* Navigation */
+        nav { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 1.2rem 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05); 
+        }
+        .logo { 
+            font-family: 'Playfair Display', serif;
+            font-weight: 800; 
+            font-size: 1.6rem; 
+            color: var(--deep-brown); 
+            letter-spacing: 3px; 
+        }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 35px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: var(--deep-brown); 
+            font-weight: 400; 
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s; 
+        }
+        nav ul li a:hover { color: var(--accent-gold); }
+
+        /* 1. Home Section (Hero) */
+        #home { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), 
+                        url('https://i.pinimg.com/736x/09/f0/b2/09f0b201a8d6268ba3608236a0ee5b12.jpg');
+            background-size: cover; 
+            background-position: center;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            text-align: center; 
+            padding: 0 20px;
+            color: var(--white);
+        }
+        
+        #home h1 { 
+            font-size: 5rem; 
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 10px; 
+            color: var(--primary-cream);
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+        #home p { 
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem; 
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-weight: 300;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 10px 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Section Styling */
+        section { padding: 120px 10%; }
+        h2 { 
+            text-align: center; 
+            font-size: 3rem; 
+            margin-bottom: 50px; 
+            color: var(--deep-brown); 
+            position: relative; 
+        }
+        h2::after {
+            content: ''; width: 40px; height: 2px; background: var(--accent-gold);
+            position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
+        }
+
+        /* 2. About Us */
+        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .vision-mission { 
+            background: var(--dark-ivory); 
+            padding: 50px; 
+            border-radius: 5px; 
+        }
+        .vision-mission h3 { margin-bottom: 20px; color: var(--deep-brown); font-size: 1.8rem; }
+        .vision-mission ul { list-style-position: inside; }
+        .vision-mission li { margin-bottom: 10px; }
+
+        /* 3. Portfolio / Services */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .portfolio-item { 
+            position: relative; 
+            overflow: hidden; 
+            height: 450px; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 1.2s; filter: grayscale(20%); }
+        .portfolio-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+        .portfolio-overlay { 
+            position: absolute; 
+            bottom: 30px; 
+            left: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9); 
+            color: var(--deep-brown); 
+            padding: 20px; 
+            text-align: center; 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* 4. Contact & Review (Updated) */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        
+        .contact-item { margin-bottom: 30px; }
+        .contact-item h4 { 
+            text-transform: uppercase; 
+            font-size: 0.85rem; 
+            letter-spacing: 2px; 
+            color: var(--accent-gold); 
+            margin-bottom: 8px;
+        }
+        .contact-item p { font-size: 1.1rem; font-weight: 300; }
+
+        .review-card { 
+            background: var(--white); 
+            padding: 35px; 
+            margin-bottom: 25px; 
+            border-left: 3px solid var(--accent-gold); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02); 
+        }
+        .rating { color: var(--accent-gold); font-size: 1rem; margin-bottom: 15px; }
+
+        /* Footer */
+        footer { 
+            text-align: center; 
+            padding: 60px; 
+            background: var(--dark-ivory); 
+            color: var(--deep-brown); 
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-container, .contact-grid { grid-template-columns: 1fr; }
+            #home h1 { font-size: 3.5rem; }
+            nav { padding: 1rem 5%; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BEAUTY.CO</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>Sophisticated Beauty</h1>
+        <p>Coba Sekarang, Cantik Kemudian</p>
+    </header>
+
+    <section id="about">
+        <h2>Our Philosophy</h2>
+        <div class="about-container">
+            <div>
+                <p>Kami percaya bahwa kecantikan adalah harmoni antara jiwa dan raga. Dengan pendekatan holistik, Beauty.co bukan sekadar studio kecantikan, melainkan tempat perlindungan bagi Anda yang menghargai kualitas dan ketenangan.</p>
+                <br>
+                <p>Setiap ritual perawatan kami dikurasi dengan teliti menggunakan bahan-bahan organik pilihan untuk memastikan hasil terbaik bagi kesehatan jangka panjang kulit Anda.</p>
+            </div>
+            <div class="vision-mission">
+                <h3>Visi</h3>
+                <p>Menjadi standar global dalam industri estetika yang mengedepankan keberlanjutan dan kepercayaan diri.</p>
+                <br>
+                <h3>Misi</h3>
+                <ul>
+                    <li>Memberikan layanan premium berbasis bukti ilmiah.</li>
+                    <li>Mempromosikan penggunaan bahan-bahan ramah lingkungan.</li>
+                    <li>Menciptakan suasana relaksasi yang intim dan personal.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" style="background-color: var(--white);">
+        <h2>Layanan Unggulan</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaT2MgxYQR1BUih6RpsjzEg_qqsP2XiuhJOQ&s" alt="Makeup">
+                <div class="portfolio-overlay">Makeup</div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://i.pinimg.com/736x/50/a8/30/50a830bdb96051a503a94e255eff3b6c.jpg" alt="Skincare">
+                <div class="portfolio-overlay">Skincare</div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw0pMFIXetmdbxh54iYeqaUC3hkw3tzTTMyw&s" alt="Konsultasi Wajah">
+                <div class="portfolio-overlay">Konsultasi wajah</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-details">
+                <h3>Hubungi Kami</h3>
+                <p style="margin-bottom: 40px; font-weight: 300;">Ingin transformasi kecantikan atau sekadar bertanya? Tim pakar kami siap membantu Anda setiap hari.</p>
+                
+                <div class="contact-item">
+                    <h4>Alamat Studio</h4>
+                    <p>Balikpapan Super Block</p>
+                </div>
+
+                <div class="contact-item">
+                    <h4>WhatsApp & Reservasi</h4>
+                    <p>+62 812 3456 7890</p>
+                </div>
+
+                <div class="contact-item">
+                    <h4>Email Resmi</h4>
+                    <p>shopp@beautyco.id</p>
+                </div>
+            </div>
+
+            <div>
+                <h3>Apa Kata Mereka</h3><br>
+                <div class="review-card">
+                    <div class="rating">★★★★★</div>
+                    <p>"Suasana yang sangat tenang. Perawatan wajahnya sangat detail dan hasilnya benar-benar nyata. Kulit saya jauh lebih sehat."</p>
+                    <small>— <strong>Amanda Julia</strong></small>
+                </div>
+                <div class="review-card">
+                    <div class="rating">★★★★★</div>
+                    <p>"Tempat favorit untuk melarikan diri sejenak dari kesibukan kota. Pelayanan sangat eksklusif dan personal."</p>
+                    <small>— <strong>Riana Sari</strong></small>
+                </div>
+                <div class="review-card">
+                    <div class="rating">★★★★★</div>
+                    <p>"Konsultasi wajah terbaik yang pernah saya coba. Mereka benar-benar menggunakan bahan organik berkualitas."</p>
+                    <small>— <strong>Siska Pratiwi</strong></small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Beauty.co Studio — Handcrafted for your inner beauty.</p>
+    </footer>
+
+</body>
+</html>
